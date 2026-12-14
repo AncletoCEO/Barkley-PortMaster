@@ -8,15 +8,16 @@ PortMaster port of **Barkley, Shut Up and Jam: Gaiden** (v1.20) for aarch64
 ## BYOG + separate Release asset
 
 This repository **does not include the game data**. The port is **BYOG**
-(Bring Your Own Game): the user supplies `barkley.port` (an Android APK built from
-the modern EspoTek GameMaker project) at `barkleygaiden/assets/barkley.port`.
+(Bring Your Own Game): the user supplies `barkley.port` (a zip/APK built from the
+modern EspoTek GameMaker project with the **2024.14.4** runner) at
+`barkleygaiden/assets/barkley.port`.
 
 The release publishes two separate assets:
 
 - `barkleygaiden.zip` — the PortMaster wrapper (launcher, GMLoaderNext, libraries,
   scripts, licenses). **No game data.**
-- `barkley.port` — the compiled game data (APK with `game.droid` + `libyoyo.so`),
-  as a separate asset.
+- `barkley.port` — the compiled game data (zip/APK with `game.droid` +
+  `libyoyo.so`), as a separate asset.
 - `SHA256SUMS` — hashes for both.
 
 This keeps the repository free of game data and avoids GitHub's 100 MiB per-file
@@ -52,16 +53,21 @@ On RG DS/BananaOS the Ports folder is usually `/mnt/mmc/Ports`; the launcher use
 See `docs/BUILD-FREE.md`. The project is built from the modern EspoTek GameMaker
 project, not from the original `BarkleyV120.exe`.
 
+**Use the GameMaker 2024.14.4 runtime/toolchain.** The 2026.1 Android runner uses
+Oboe/AAudio, which GMLoaderNext does not support, so the game runs without audio.
+The 2024.14.4 runner uses the AudioTrack path and works.
+
 Verified:
 
-- The final **Gradle** APK build works **without a GameMaker license**
-  (`BUILD SUCCESSFUL`, exit 0).
-- The APK contains `assets/game.droid` + `lib/arm64-v8a/libyoyo.so`.
+- The project compiles with the **2024.14.4** toolchain; the `.port` contains
+  `game.droid` + the 2024.14.4 `libyoyo.so`.
+- Audio was verified on an RG DS with the 2024.14.4 runner.
+- A 2026.1 `.port` starts but has **no audio** (dummy device).
 - `gm-cli`/Igor with a guest license does **not** work for Android; the free route
-  is the **GameMaker Free IDE** (Mobile Exports).
+  is the **GameMaker Free IDE** (Mobile Exports) with the 2024.14.4 runtime.
 
 Not verified headlessly: signing in with a GameMaker Free account and using
-`Build → Package` in the IDE. Validate that step with your own free account.
+`Build → Package` in the 2024.14.4 IDE. Validate that step with your own free account.
 
 ## Controls
 
@@ -77,11 +83,11 @@ Not verified headlessly: signing in with a GameMaker Free account and using
 The game has an in-game menu for rebinding keyboard keys; the port maps the gamepad
 to the default keys with `gptokeyb`.
 
-## Status (v0.1.0)
+## Status (v0.1.1)
 
-- Initial release; hardware QA in progress on RG DS/BananaOS and H700.
-- Audio uses OpenAL/ALSA; if there is no sound, check `barkleygaiden/log.txt` and
-  the in-game volume.
+- **Audio fixed** with the GameMaker 2024.14.4 runner; verified on RG DS/BananaOS.
+- The `.port` is built from the 2024.14.4 toolchain. Do not use the 2026.1 runner:
+  it falls back to a dummy audio device with GMLoaderNext.
 - The game runs on one screen; the second RG DS panel is not used.
 - CRT filter is off by default on Mali/1 GB RAM.
 
@@ -103,4 +109,4 @@ See `NOTICE.md`, `CREDITS.md`, `LICENSE` and
 ## Links
 
 - Repository: <https://github.com/AncletoCEO/Barkley-PortMaster>
-- Release v0.1.0: <https://github.com/AncletoCEO/Barkley-PortMaster/releases/tag/v0.1.0>
+- Release v0.1.1: <https://github.com/AncletoCEO/Barkley-PortMaster/releases/tag/v0.1.1>

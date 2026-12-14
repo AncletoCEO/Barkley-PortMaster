@@ -46,7 +46,7 @@ port. The following components and rights holders are acknowledged.
 
 - Android Studio, Android SDK, NDK, Platform Tools — Google.
 - Gradle — Gradle Inc.
-- GameMaker LTS 2026 — YoYo Games.
+- GameMaker 2024.14.4 / LTS 2026 — YoYo Games.
 
 ## This wrapper
 

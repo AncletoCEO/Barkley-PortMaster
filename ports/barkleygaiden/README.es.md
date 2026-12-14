@@ -7,7 +7,8 @@ Port de **Barkley, Shut Up and Jam: Gaiden** (v1.20) para PortMaster (aarch64).
 - Juego original: Tales of Game's Studios.
 - Preservación/decompilación: `sanlor/Barkley1_Original` y `EspoTek/barkley`.
 - Juego y fuente bajo **CC BY-NC 4.0**: atribución obligatoria, **sin uso comercial**.
-- Runtime: GMLoaderNext (GPLv2) + el runner Android de GameMaker del port moderno.
+- Runtime: GMLoaderNext (GPLv2) + el runner Android de **GameMaker 2024.14.4**. El
+  runner 2026.1 usa Oboe/AAudio y no tiene audio con GMLoaderNext.
 
 Este es un port **BYOG** (Bring Your Own Game): el repositorio no incluye los datos
 del juego. Tenés que aportar `barkley.port` en `barkleygaiden/assets/`. Podés
