@@ -1,0 +1,15 @@
+# Local build/test artifacts — never commit game data or release assets
+private/
+dist/
+template/
+
+# Game data / release files
+*.port
+*.zip
+*.7z
+*.rar
+
+# Logs and caches
+*.log
+.gmcache/
+local_settings.json

@@ -1,0 +1,7 @@
+GMLoaderNext
+A compatibility layer for the Android GameMaker runtime.
+
+Copyright (c) JohnnyOnFlame and contributors.
+Licensed under the GNU General Public License v2.0 (GPLv2).
+
+License: https://github.com/JohnnyonFlame/gmloader-next/blob/master/LICENSE.md

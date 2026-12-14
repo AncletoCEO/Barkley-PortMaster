@@ -1,0 +1,6 @@
+GameMaker Runtime
+The Android runner and runtime libraries are distributed as part of the
+GameMaker export, under the GameMaker runtime license.
+
+GameMaker: https://gamemaker.io/
+Runtime license: https://gamemaker.io/en/legal/gamemaker-runtime-licence-free

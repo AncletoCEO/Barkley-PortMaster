@@ -1,0 +1,33 @@
+{
+  "version": 4,
+  "name": "barkleygaiden.zip",
+  "items": [
+    "Barkley Gaiden.sh",
+    "barkleygaiden"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "Barkley, Shut Up and Jam: Gaiden",
+    "porter": [
+      "AncletoCEO"
+    ],
+    "desc": "A PortMaster port of Barkley, Shut Up and Jam: Gaiden (v1.20), the cult JRPG by Tales of Game's Studios. Bring-your-own-game: you supply barkley.port built from the modern EspoTek GameMaker project.",
+    "desc_md": null,
+    "inst": "BYOG: this package does not include the game data. Build or obtain barkley.port (see docs/BUILD-FREE.md) and place it in barkleygaiden/assets/barkley.port before launching.",
+    "inst_md": "**BYOG**: este paquete no incluye los datos del juego. Compilá u obtené `barkley.port` (ver `docs/BUILD-FREE.md`) y colocalo en `barkleygaiden/assets/barkley.port` antes de lanzar.",
+    "genres": [
+      "rpg"
+    ],
+    "image": null,
+    "rtr": false,
+    "exp": false,
+    "runtime": [],
+    "store": [],
+    "availability": "full",
+    "reqs": [],
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": ""
+  }
+}
