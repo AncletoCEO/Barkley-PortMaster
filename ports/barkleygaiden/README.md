@@ -1,3 +1,5 @@
+English | [Español](README.es.md)
+
 ## Notes
 
 Port of **Barkley, Shut Up and Jam: Gaiden** (v1.20) for PortMaster (aarch64).

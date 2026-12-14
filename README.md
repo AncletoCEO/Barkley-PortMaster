@@ -1,79 +1,106 @@
 # Barkley Gaiden — PortMaster
 
-PortMaster port de **Barkley, Shut Up and Jam: Gaiden** para aarch64
-(RG DS/BananaOS, Anbernic H700).
+English | [Español](README.es.md)
 
-## Modelo BYOG + Release
+PortMaster port of **Barkley, Shut Up and Jam: Gaiden** (v1.20) for aarch64
+(Anbernic RG DS/RG DS Plus with BananaOS, Anbernic H700).
 
-Este repositorio **no incluye los datos del juego**. El port es BYOG (Bring Your
-Own Game): el usuario aporta `barkley.port` (un APK Android del port moderno de
-EspoTek) en `barkleygaiden/assets/barkley.port`.
+## BYOG + separate Release asset
 
-En **Releases** se publican dos assets separados:
+This repository **does not include the game data**. The port is **BYOG**
+(Bring Your Own Game): the user supplies `barkley.port` (an Android APK built from
+the modern EspoTek GameMaker project) at `barkleygaiden/assets/barkley.port`.
 
-- `barkleygaiden.zip` — el port (wrapper, loader, libs, scripts, licencias). **Sin** `.port`.
-- `barkley.port` — los datos del juego compilados (APK). Archivo separado, no versionado.
-- `SHA256SUMS` — hashes de ambos.
+The release publishes two separate assets:
 
-Así el repo queda sin datos del juego y GitHub no rechaza el `.port` por el límite
-de 100 MiB por archivo.
+- `barkleygaiden.zip` — the PortMaster wrapper (launcher, GMLoaderNext, libraries,
+  scripts, licenses). **No game data.**
+- `barkley.port` — the compiled game data (APK with `game.droid` + `libyoyo.so`),
+  as a separate asset.
+- `SHA256SUMS` — hashes for both.
 
-## Estructura del repo
+This keeps the repository free of game data and avoids GitHub's 100 MiB per-file
+limit for the `.port`.
 
-- `ports/barkleygaiden/` — paquete PortMaster.
+## Repository layout
+
+- `ports/barkleygaiden/` — PortMaster package.
   - `port.json`, `README.md`, `gameinfo.xml`, `screenshot.png`, `cover.png`
   - `Barkley Gaiden.sh`
   - `barkleygaiden/`
-    - `assets/README.txt` — instrucciones para aportar `barkley.port`
-    - `gmloadernext.aarch64` — loader 2026-07-19
-    - `lib/arm64-v8a/` — libs Android de GMLoaderNext + OpenAL
+    - `assets/README.txt` — instructions for supplying `barkley.port`
+    - `gmloadernext.aarch64` — loader (2026-07-19 build)
+    - `lib/arm64-v8a/` — GMLoaderNext Android libraries + OpenAL Soft
     - `gmloader.json`, `barkleygaiden.gptk`, `saves/`, `license/`
-- `docs/BUILD-FREE.md` — cómo compilar `barkley.port` gratis con GameMaker Free.
-- `LICENSE`, `NOTICE.md`, `CREDITS.md` — licencias y atribuciones.
+- `docs/BUILD-FREE.md` — how to build `barkley.port` for free with GameMaker Free.
+- `LICENSE`, `NOTICE.md`, `CREDITS.md` — licenses and attributions.
 
-## Instalar
+## Install
 
-1. Descargar `barkleygaiden.zip` del Release (o clonar el repo) y descomprimirlo
-   en la carpeta de Ports.
-2. Descargar `barkley.port` del mismo Release, o compilarlo con
+1. Download `barkleygaiden.zip` from the release (or clone this repo) and extract it
+   into your Ports folder.
+2. Download `barkley.port` from the same release, or build it with
    `docs/BUILD-FREE.md`.
-3. Colocarlo en `barkleygaiden/assets/barkley.port`.
-4. Lanzar **Barkley Gaiden** desde Ports.
+3. Place it at `barkleygaiden/assets/barkley.port`.
+4. Launch **Barkley Gaiden** from the Ports menu.
 
-El launcher verifica que `assets/barkley.port` exista y avisa si falta.
+On RG DS/BananaOS the Ports folder is usually `/mnt/mmc/Ports`; the launcher uses
+`${HM_PORTS_DIR:-/$directory/ports}`.
 
-Para RG DS/BananaOS, la carpeta de Ports suele ser `/mnt/mmc/Ports`; el launch
-script usa `${HM_PORTS_DIR:-/$directory/ports}`.
+## Build it yourself (free)
 
-## Cómo se generó `barkley.port`
+See `docs/BUILD-FREE.md`. The project is built from the modern EspoTek GameMaker
+project, not from the original `BarkleyV120.exe`.
 
-El APK salió del proyecto moderno de EspoTek (`BarkleyV110.yyp`, GameMaker 2026),
-no del `BarkleyV120.exe` original:
+Verified:
 
-1. `gm-cli package --target android` generó el proyecto Gradle y `game.droid`.
-2. Se editó el `build.gradle` generado para firmar con el keystore local.
-3. Se compiló con `gradlew assembleRelease -x lint`.
-4. El APK se renombró a `barkley.port`.
+- The final **Gradle** APK build works **without a GameMaker license**
+  (`BUILD SUCCESSFUL`, exit 0).
+- The APK contains `assets/game.droid` + `lib/arm64-v8a/libyoyo.so`.
+- `gm-cli`/Igor with a guest license does **not** work for Android; the free route
+  is the **GameMaker Free IDE** (Mobile Exports).
 
-Toolchain usado: Android Studio 2026.1.2.10, SDK 36, Build Tools 37.0.0,
-Platform Tools 37.0.3, NDK 30.0.15729638, JDK de Android Studio.
+Not verified headlessly: signing in with a GameMaker Free account and using
+`Build → Package` in the IDE. Validate that step with your own free account.
 
-## Estado de la guía gratis
+## Controls
 
-- **Verificado:** el build final con Gradle funciona **sin licencia de GameMaker**
-  (se movió `licence.plist` y terminó `BUILD SUCCESSFUL`).
-- **Verificado:** el proyecto compila y el APK contiene `game.droid` +
-  `libyoyo.so`.
-- **No verificado headless:** el login con cuenta **GameMaker Free** y el
-  `Build → Package` del IDE. Free incluye Mobile Exports; es el camino gratis.
-  Se valida creando una cuenta Free y usando el IDE.
-- **No usar `gm-cli`/Igor con Free:** el guest license falla Android con
-  `Permission Error` (`0000002A`).
+| Button | Action |
+|--|--|
+| D-pad / Left Stick | Move |
+| A | Action (Z) |
+| B | Cancel (X) |
+| X / Start | Start (C) |
+| Y | Action (Z) |
+| Select + Start | Exit port (PortMaster hotkey) |
 
-## Pendiente
+The game has an in-game menu for rebinding keyboard keys; the port maps the gamepad
+to the default keys with `gptokeyb`.
 
-- Probar en RG DS/BananaOS y H700 con el `.port` del Release.
-- Verificar audio, gamepad, saves y salida.
-- Si GMLoaderNext no acepta la runtime 2026, probar un loader más nuevo o
-  compilar GMLoaderNext para la rama 2026.
-- Ajustar `disable_controller`/`gptk` según lo que detecte el juego.
+## Status (v0.1.0)
+
+- Initial release; hardware QA in progress on RG DS/BananaOS and H700.
+- Audio uses OpenAL/ALSA; if there is no sound, check `barkleygaiden/log.txt` and
+  the in-game volume.
+- The game runs on one screen; the second RG DS panel is not used.
+- CRT filter is off by default on Mali/1 GB RAM.
+
+## License and credits
+
+- Game and source: **Tales of Game's Studios**, **CC BY-NC 4.0** — attribution
+  required, **no commercial use**.
+- Decompilation: [sanlor/Barkley1_Original](https://github.com/sanlor/Barkley1_Original).
+- Modern GameMaker port: [EspoTek/barkley](https://github.com/EspoTek/barkley).
+- Runtime: [GMLoaderNext](https://github.com/JohnnyonFlame/gmloader-next) (GPLv2),
+  GameMaker Android runtime (YoYo Games), OpenAL Soft (LGPL).
+- Port wrapper/scripts: MIT.
+- Third-party characters, trademarks and music remain with their owners. This
+  project is not affiliated with or endorsed by them.
+
+See `NOTICE.md`, `CREDITS.md`, `LICENSE` and
+`ports/barkleygaiden/barkleygaiden/license/` for full texts.
+
+## Links
+
+- Repository: <https://github.com/AncletoCEO/Barkley-PortMaster>
+- Release v0.1.0: <https://github.com/AncletoCEO/Barkley-PortMaster/releases/tag/v0.1.0>
