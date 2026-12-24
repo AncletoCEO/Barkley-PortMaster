@@ -36,7 +36,7 @@ gamepad to the default keys through `gptokeyb`.
 2. Download the separate `barkley.port` asset from the same release, or build it
    yourself with `docs/BUILD-FREE.md`.
 3. Place it at `barkleygaiden/assets/barkley.port`.
-4. Launch **Barkley Gaiden** from the Ports menu.
+4. Launch **Barkley, Shut Up and Jam - Gaiden** from the Ports menu.
 
 The launcher checks for `assets/barkley.port` and shows a message if it is missing.
 Tested target: RG DS / RG DS Plus with BananaOS and aarch64 PortMaster. Also intended

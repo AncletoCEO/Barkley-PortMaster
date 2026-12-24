@@ -36,7 +36,7 @@ teclas por defecto con `gptokeyb`.
 2. Descargar el asset separado `barkley.port` del mismo Release, o compilarlo con
    `docs/BUILD-FREE.es.md`.
 3. Colocarlo en `barkleygaiden/assets/barkley.port`.
-4. Lanzar **Barkley Gaiden** desde Ports.
+4. Lanzar **Barkley, Shut Up and Jam - Gaiden** desde Ports.
 
 El launcher verifica `assets/barkley.port` y muestra un mensaje si falta.
 Target probado: RG DS / RG DS Plus con BananaOS y PortMaster aarch64. También

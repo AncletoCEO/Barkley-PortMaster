@@ -27,7 +27,7 @@ limit for the `.port`.
 
 - `ports/barkleygaiden/` — PortMaster package.
   - `port.json`, `README.md`, `gameinfo.xml`, `screenshot.png`, `cover.png`
-  - `Barkley Gaiden.sh`
+  - `Barkley, Shut Up and Jam - Gaiden.sh`
   - `barkleygaiden/`
     - `assets/README.txt` — instructions for supplying `barkley.port`
     - `gmloadernext.aarch64` — loader (2026-07-19 build)
@@ -43,7 +43,7 @@ limit for the `.port`.
 2. Download `barkley.port` from the same release, or build it with
    `docs/BUILD-FREE.md`.
 3. Place it at `barkleygaiden/assets/barkley.port`.
-4. Launch **Barkley Gaiden** from the Ports menu.
+4. Launch **Barkley, Shut Up and Jam - Gaiden** from the Ports menu.
 
 On RG DS/BananaOS the Ports folder is usually `/mnt/mmc/Ports`; the launcher uses
 `${HM_PORTS_DIR:-/$directory/ports}`.

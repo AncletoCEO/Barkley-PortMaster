@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <gameList>
   <game>
-    <path>./Barkley Gaiden.sh</path>
+    <path>./Barkley, Shut Up and Jam - Gaiden.sh</path>
     <name>Barkley, Shut Up and Jam: Gaiden</name>
     <desc>Barkley, Shut Up and Jam: Gaiden (v1.20), the cult JRPG by Tales of Game's Studios. Ported to PortMaster with the modern GameMaker port by EspoTek and GMLoaderNext.</desc>
     <releasedate>20080801T000000</releasedate>
